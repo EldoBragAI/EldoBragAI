@@ -59,7 +59,7 @@
   const desenha = foco => {
     if (n === itens.length) {
       const liquida = certos - erros;
-      q.innerHTML = `<p class="enun">Sua nota líquida</p><div class="placar"><b>${liquida}</b><p>${certos} certos, ${erros} errados e ${itens.length - certos - erros} em branco.<br>O máximo era ${itens.length}.</p></div><p></p><div class="resp"><button class="bt" id="q-denovo" data-r="denovo">Refazer</button><a class="bt vazado" href="#aulas">Ver as aulas</a></div>`;
+      q.innerHTML = `<p class="enun">Sua nota líquida</p><div class="placar"><b>${liquida}</b><p>Certos: ${certos}. Errados: ${erros}. Em branco: ${itens.length - certos - erros}.<br>O máximo era ${itens.length}.</p></div><p></p><div class="resp"><button class="bt" id="q-denovo" data-r="denovo">Refazer</button><a class="bt vazado" href="#aulas">Ver as aulas</a></div>`;
     } else {
       const [texto, gab, porque] = itens[n];
       const topo = `<div class="topo"><span>Item ${n + 1} de ${itens.length}</span><span>Nota líquida: ${certos - erros}</span></div><p class="enun">${texto}</p>`;

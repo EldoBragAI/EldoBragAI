@@ -59,6 +59,7 @@ dt{font-size:15px;font-weight:700}dd{margin:0;font-size:clamp(26px,2.9vw,38px);l
 .lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--azul)}
 .lista li{padding:13px 0;border-bottom:1px solid var(--linha)}
 .lista b{display:block;font-weight:700}.lista span{display:block;font-size:15px}
+.azul .lista{border-color:#fff}.azul .lista li{border-color:#ffffff40}
 .laranja{background:var(--laranja)}
 .intro{font-size:18px}
 .aulas{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--azul)}
