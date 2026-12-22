@@ -2,7 +2,7 @@
 
 Histórias bíblicas em versos, para crianças de 3 a 7 anos, contadas por quem é pequeno demais para aparecer na Bíblia.
 
-**Situação:** o piloto de Natal está pronto em vídeo. Os outros quatro episódios estão em roteiro, prontos para animar.
+**Situação:** os episódios de Natal e de Noé estão prontos em vídeo. Os outros três estão em roteiro, prontos para animar.
 
 ## 1. O que as páginas de referência ensinam
 
@@ -50,7 +50,8 @@ Vale conhecê-los para não repetir, porque pais e igrejas comentam esse tipo de
 - **Por quê:** voz brasileira, grave e afetuosa, feita para histórias infantis. A criança passa a reconhecer o narrador.
 - **Direção:** sussurro no momento escuro, curiosidade nas perguntas, animação na virada e no refrão. O resto fica sem marcação.
 - **Geração:** uma fala por verso, para as legendas e as cenas seguirem cada uma.
-- **Custo:** 28 créditos a cada 1.000 caracteres, ou fração. O piloto custou 28.
+- **Custo:** até 28 créditos a cada 1.000 caracteres. O piloto custou 28; Noé, 14.
+- **Assinatura musical:** a valsa do piloto volta no fim de cada episódio, junto com o refrão.
 
 ### Estrutura de cada episódio (75 a 110 segundos)
 
@@ -130,7 +131,7 @@ Vale conhecê-los para não repetir, porque pais e igrejas comentam esse tipo de
 - **Por quê:** a criança vê a contagem, em vez de só ouvi-la.
 - **Invenção:** o Pisca entre os animais.
 
-### Episódio 3: Pisca e a Arca Barulhenta (Gênesis 6 a 9)
+### Episódio 3: Pisca e a Arca Barulhenta (Gênesis 6 a 9) — pronto em vídeo
 
 > Toc-toc, faz o martelo! Zip-zap, faz o serrote!
 > "Noé, por que esse barco, se aqui não tem nem bote?"
@@ -235,6 +236,12 @@ Vale conhecê-los para não repetir, porque pais e igrejas comentam esse tipo de
 
 **Ordem sugerida:** Natal, Criação, Noé, Moisés, Davi. Depois do piloto, a série segue a ordem da Bíblia.
 
+### Episódio de Noé
+
+- **Título:** O Elefante Entalou na Arca de Noé! 🐘 História Bíblica Infantil | Pisca, o Vaga-lume
+- **Descrição:** Toc-toc, zip-zap! Noé constrói um barco enorme onde nem água tem. Os bichos chegam aos pares, o elefante entala na porta e, numa noite de chuva, o Pisca encontra um leãozinho com medo. Uma história em versos baseada em Gênesis 6 a 9, para ver em família. O vizinho curioso, o elefante entalado, o leãozinho, a festa e o Pisca são criações nossas. Converse com a criança: o que ajuda você quando a chuva dá medo?
+- **Miniatura:** `episodio-noe/miniatura.jpg`
+
 ## 5. Cuidados jurídicos
 
 - **Obra de referência:** ideias, temas e estilo não são protegidos (Lei 9.610/98, art. 8º), mas texto, ilustrações e adaptações são (arts. 7º e 29). Por isso nada do livro foi copiado, e as fotos não devem aparecer nos vídeos.
@@ -249,6 +256,8 @@ Dentro de `piloto-natal/`:
 2. Gere as falas com a voz do Will, salve como `00.wav`, `01.wav` etc. (48 kHz, mono) e rode `python3 montar_voz.py <pasta> voz.wav`. Isso monta a narração e os tempos. (`voz_falas.py` faz o mesmo com a voz gratuita, útil para rascunhos.)
 3. `python3 trilha.py voz.wav mix.wav` gera música, efeitos e mixagem.
 4. `node render.js video mudo.mp4 4` gera a imagem, e o `ffmpeg` junta as duas partes.
+
+Do episódio de Noé em diante, as peças comuns ficam em `comum/` (bichos, cenário, sons, render) e cada episódio só traz `falas.json`, `cenas.js` e `trilha.py`.
 
 A imagem segue os tempos da narração. Trocar a voz, por exemplo, não exige redesenhar nada. Os personagens ficam em `elenco.js` e servem aos próximos episódios.
 

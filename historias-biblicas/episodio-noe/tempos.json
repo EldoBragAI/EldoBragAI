@@ -1,0 +1,131 @@
+{
+"dur": 95.24,
+"falas": [
+{
+"cena": "obra",
+"texto": "Toc-toc, faz o martelo! Zip-zap, faz o serrote!",
+"antes": 2.7,
+"ini": 2.7,
+"fim": 6.88
+},
+{
+"cena": "obra",
+"texto": "“Noé, por que esse barco, se aqui não tem nem bote?”",
+"antes": 0.7,
+"ini": 7.58,
+"fim": 10.97
+},
+{
+"cena": "obra",
+"texto": "“Deus me pediu, e eu confio”, respondeu ele, a sorrir.",
+"antes": 0.5,
+"ini": 11.47,
+"fim": 15.69
+},
+{
+"cena": "obra",
+"texto": "E, tábua depois de tábua, a arca começou a subir.",
+"antes": 0.5,
+"ini": 16.19,
+"fim": 20.29
+},
+{
+"cena": "bichos",
+"texto": "Vieram os bichos aos pares: muu, miau, piu e au-au!",
+"antes": 1.4,
+"ini": 21.69,
+"fim": 26.5
+},
+{
+"cena": "porta",
+"texto": "O elefante entrou de ré e entalou no portal!",
+"antes": 1.2,
+"ini": 27.7,
+"fim": 30.52
+},
+{
+"cena": "chuva",
+"texto": "A porta fechou. A chuva caiu: plim, plim, plom!",
+"antes": 3.1,
+"ini": 33.62,
+"fim": 37.98
+},
+{
+"cena": "casa",
+"texto": "Quarenta dias e noites, sempre com esse som.",
+"antes": 1.2,
+"ini": 39.18,
+"fim": 42.68
+},
+{
+"cena": "medo",
+"texto": "Lá dentro, no escuro, o leãozinho chorou.",
+"antes": 2.0,
+"ini": 44.68,
+"fim": 48.15
+},
+{
+"cena": "medo",
+"texto": "O Pisca pousou no focinho: “Calma, aqui estou.”",
+"antes": 0.6,
+"ini": 48.75,
+"fim": 52.53
+},
+{
+"cena": "pomba",
+"texto": "A chuva parou, mas a água demorou a baixar.",
+"antes": 2.2,
+"ini": 54.73,
+"fim": 58.21
+},
+{
+"cena": "pomba",
+"texto": "Noé soltou uma pomba para um chão seco encontrar.",
+"antes": 0.6,
+"ini": 58.81,
+"fim": 62.18
+},
+{
+"cena": "pomba",
+"texto": "E ela voltou com uma folha de oliveira no bico!",
+"antes": 1.5,
+"ini": 63.68,
+"fim": 66.73
+},
+{
+"cena": "festa",
+"texto": "Foi tanta festa na arca que até dançou o mico!",
+"antes": 1.2,
+"ini": 67.93,
+"fim": 71.17
+},
+{
+"cena": "arco",
+"texto": "No céu, um arco de cores, a aliança de Deus:",
+"antes": 2.4,
+"ini": 73.57,
+"fim": 77.63
+},
+{
+"cena": "arco",
+"texto": "“Nunca mais um dilúvio assim”, Ele prometeu aos seus.",
+"antes": 0.4,
+"ini": 78.03,
+"fim": 81.73
+},
+{
+"cena": "refrao",
+"texto": "Pisca, pisca, luzinha! Pisca você também!",
+"antes": 1.8,
+"ini": 83.53,
+"fim": 86.22
+},
+{
+"cena": "refrao",
+"texto": "Depois da chuva mais longa, o arco-íris vem!",
+"antes": 0.4,
+"ini": 86.62,
+"fim": 90.24
+}
+]
+}
