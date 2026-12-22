@@ -58,10 +58,13 @@ dt{font-size:15px;font-weight:700}dd{margin:0;font-size:clamp(26px,2.9vw,38px);l
 .azul .barras i{background:#ffffff26}.azul .barras .fraco u{background:var(--ceu)}
 .lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--azul)}
 .lista li{padding:13px 0;border-bottom:1px solid var(--linha)}
+.lista .tem{background:var(--areia);padding-inline:14px}
 .lista b{display:block;font-weight:700}.lista span{display:block;font-size:15px}
 .azul .lista{border-color:#fff}.azul .lista li{border-color:#ffffff40}
+.lista em,.selo{display:inline-block;background:var(--laranja);color:var(--azul);border-radius:6px;padding:2px 9px;font-style:normal;font-weight:800;font-size:13px;line-height:1.5}
+.lista em{margin-bottom:5px}
 .laranja{background:var(--laranja)}
-.intro{font-size:18px}
+.intro{font-size:18px;margin-bottom:28px}
 .aulas{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--azul)}
 .aulas li{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1.3fr);gap:4px 24px;align-items:center;padding:16px 0;border-bottom:2px solid #10233f40}
 .aulas i{font-style:normal;font-size:25px;white-space:nowrap}
