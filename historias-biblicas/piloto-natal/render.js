@@ -8,7 +8,7 @@ const FPS=30,[modo,saida,arg]=process.argv.slice(2);
  if(modo=='amostras'){fs.mkdirSync(saida,{recursive:true});const{b,p}=await abrir();for(const t of arg.split(','))fs.writeFileSync(`${saida}/${String((+t).toFixed(2)).padStart(6,'0')}.jpg`,await pega(p,+t));await b.close()}
  else if(modo=='miniatura'){const{b,p}=await abrir();fs.writeFileSync(saida,Buffer.from(await p.evaluate(()=>miniatura()),'base64'));await b.close()}
  else{const N=+(arg||4);const partes=await Promise.all([...Array(N)].map(async(_,i)=>{const{b,p,dur}=await abrir(),tot=Math.round(dur*FPS),a=Math.floor(tot*i/N),z=Math.floor(tot*(i+1)/N),f=`${saida}.p${i}.mp4`;
-   const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate',FPS,'-i','-','-vf','scale=in_range=full:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','19','-threads','1',f],{stdio:['pipe',1,2]});
+   const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate',FPS,'-i','-','-vf','scale=in_range=full:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','22','-threads','1',f],{stdio:['pipe',1,2]});
    for(let n=a;n<z;n++){const j=await pega(p,n/FPS);if(!ff.stdin.write(j))await new Promise(r=>ff.stdin.once('drain',r))}
    ff.stdin.end();await new Promise(r=>ff.on('close',r));await b.close();return f}));
   fs.writeFileSync(saida+'.txt',partes.map(f=>`file '${path.resolve(f)}'`).join('\n'));spawnSync('ffmpeg',['-v','error','-y','-f','concat','-safe','0','-i',saida+'.txt','-c','copy',saida],{stdio:'inherit'});partes.concat(saida+'.txt').forEach(f=>fs.unlinkSync(f))}
