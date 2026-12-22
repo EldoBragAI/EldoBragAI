@@ -44,7 +44,15 @@ Vale conhecê-los para não repetir, porque pais e igrejas comentam esse tipo de
 - **Personalidade:** curioso, um pouco inseguro, muito gentil.
 - **Refrão fixo:** "Pisca, pisca, luzinha! Pisca você também!", seguido de um verso que muda a cada episódio.
 
-### Estrutura de cada episódio (75 a 100 segundos)
+### Narrador
+
+- **Voz:** Will (vidIQ, "Deep, Smooth and Affectionate", id `CstacWqMhJQlnfLPxRG4`), em todos os episódios.
+- **Por quê:** voz brasileira, grave e afetuosa, feita para histórias infantis. A criança passa a reconhecer o narrador.
+- **Direção:** sussurro no momento escuro, curiosidade nas perguntas, animação na virada e no refrão. O resto fica sem marcação.
+- **Geração:** uma fala por verso, para as legendas e as cenas seguirem cada uma.
+- **Custo:** 28 créditos a cada 1.000 caracteres, ou fração. O piloto custou 28.
+
+### Estrutura de cada episódio (75 a 110 segundos)
 
 1. Título e chegada do Pisca (até 3 s).
 2. O mundo da história (10 a 15 s).
@@ -238,7 +246,7 @@ Vale conhecê-los para não repetir, porque pais e igrejas comentam esse tipo de
 Dentro de `piloto-natal/`:
 
 1. Edite as falas e pausas em `falas.json`.
-2. `python3 voz_falas.py <pasta da voz> <saída>` gera a narração e os tempos.
+2. Gere as falas com a voz do Will, salve como `00.wav`, `01.wav` etc. (48 kHz, mono) e rode `python3 montar_voz.py <pasta> voz.wav`. Isso monta a narração e os tempos. (`voz_falas.py` faz o mesmo com a voz gratuita, útil para rascunhos.)
 3. `python3 trilha.py voz.wav mix.wav` gera música, efeitos e mixagem.
 4. `node render.js video mudo.mp4 4` gera a imagem, e o `ffmpeg` junta as duas partes.
 
