@@ -1,0 +1,62 @@
+# Roteiro do vídeo. Mude textos, tempos e cores aqui; a animação se ajusta.
+# Tempos em segundos. Cada item de uma lista de textos é uma linha na tela.
+
+quadros_por_segundo = 30
+
+[cores]
+laranja = "#ff9420"
+azul = "#10233f"
+branco = "#ffffff"
+ceu = "#7fd4ff"
+areia = "#fff1dd"
+
+[gancho]
+duracao = 4
+fundo = "laranja"
+abertura = "Na prova do Cebraspe"
+titulo = ["CHUTAR", "CUSTA", "PONTO"]   # a última linha tomba
+
+[explicacao]
+fundo = "azul"
+
+# tipo: "texto" (só legenda), "acerto" (sobe bloco), "erro" (derruba bloco)
+# ou "branco" (não muda a torre). O placar é calculado sozinho.
+[[explicacao.passos]]
+tipo = "texto"
+duracao = 2
+titulo = "120 ITENS"
+legenda = "Certo ou errado"
+
+[[explicacao.passos]]
+tipo = "acerto"
+quantidade = 5
+duracao = 5.5
+titulo = "ACERTOU?"
+legenda = "Ganha 1 ponto"
+
+[[explicacao.passos]]
+tipo = "erro"
+quantidade = 1
+duracao = 4.5
+titulo = "ERROU?"
+legenda = "Perde 1 ponto"
+
+[[explicacao.passos]]
+tipo = "branco"
+quantidade = 1
+duracao = 4
+titulo = "EM BRANCO?"
+legenda = "Vale zero, nada muda"
+
+[conclusao]
+duracao = 6
+fundo = "laranja"
+titulo = ["NA DÚVIDA,", "AVALIE DEIXAR", "EM BRANCO"]
+legenda = "Saber quando não responder também se treina"
+
+[chamada]
+duracao = 4
+fundo = "azul"
+titulo = ["DIREITO DIGITAL", "EXPLICADO"]
+legenda = "Preparatório ANPD"
+canal = "@direito_digital_explicado"

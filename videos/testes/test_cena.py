@@ -1,0 +1,46 @@
+import pytest
+pytest.importorskip("bpy")
+import bpy
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+
+from motor.cena import montar
+from motor.roteiro import carregar
+from test_roteiro import ROTEIRO
+
+
+def conferir_margens(m):
+    for o in m.legendas:
+        t = o.animation_data
+        bpy.context.scene.frame_set(max(int(k.co.x) for c in _curvas(o) for k in c.keyframe_points if k.co.y > 0.9))
+        for canto in o.bound_box:
+            p = world_to_camera_view(bpy.context.scene, o.parent, o.matrix_world @ Vector(canto))
+            assert 0.07 < p.x < 0.93, o.name
+            assert 0.2 < p.y < 0.92, o.name
+
+
+def _curvas(o):
+    from bpy_extras import anim_utils
+    return [c for c in anim_utils.animdata_get_channelbag_for_assigned_slot(o.animation_data).fcurves if c.data_path == "scale"]
+
+
+def test_legendas_do_roteiro_cabem_na_tela():
+    m = montar(carregar(ROTEIRO))
+    assert len(m.legendas) == 1 + 8 + 4 + 4
+    conferir_margens(m)
+    assert bpy.context.scene.frame_end == 900
+
+
+def test_texto_longo_diminui_ate_caber():
+    r = carregar(ROTEIRO)
+    r["conclusao"]["legenda"] = "Uma legenda muito mais comprida do que a tela do celular comporta em uma linha"
+    r["explicacao"]["passos"][0]["titulo"] = "CENTO E VINTE ITENS DE CERTO OU ERRADO"
+    conferir_margens(montar(r))
+
+
+def test_torre_termina_com_os_blocos_do_placar():
+    m = montar(carregar(ROTEIRO))
+    bpy.context.scene.frame_set(m.quadro(19.5))
+    x = 60
+    na_torre = [o for o in bpy.data.objects if o.name.startswith("bloco") and abs(o.matrix_world.translation.x - x + 0.55) < 0.01 and o.matrix_world.translation.z < 4]
+    assert len(na_torre) == m.lt["eventos"][-1]["placar"] == 4
