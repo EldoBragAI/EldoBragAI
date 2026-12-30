@@ -256,8 +256,9 @@ class Montagem:
         for i, (dx, z) in enumerate([(-1.1, 0), (0, 0), (1.1, 0), (-0.55, 1), (0.55, 1), (0, 2)]):
             b = self.bloco("+1", "laranja", "azul")
             alvo = (x + dx, 0, LADO * (z + 0.5))
+            # O bloco do meio entra pela direita, para não ultrapassar o da esquerda.
             t = t0 + 0.4 + 0.15 * i
-            self.animar(b, "location", [(t, (x + (5 if dx > 0 else -5), 0, alvo[2]), "BEZIER"), (t + 0.5, alvo, "CONSTANT")])
+            self.animar(b, "location", [(t, (x + (5 if dx >= 0 else -5), 0, alvo[2]), "BEZIER"), (t + 0.5, alvo, "CONSTANT")])
 
     def luz_e_qualidade(self):
         mundo = bpy.data.worlds.new("mundo")

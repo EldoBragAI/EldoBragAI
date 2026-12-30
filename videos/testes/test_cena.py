@@ -61,3 +61,19 @@ def test_blocos_nunca_passam_atras_do_texto():
                 pontos = [world_to_camera_view(s, cam, b.matrix_world @ Vector(c)) for c in b.bound_box]
                 if max(p.x for p in pontos) > 0 and min(p.x for p in pontos) < 1:
                     assert max(p.y for p in pontos) < limite, f"{cena}, quadro {q}"
+
+
+def test_blocos_da_chamada_nao_se_atravessam():
+    m = montar(carregar(ROTEIRO))
+    s = bpy.context.scene
+    inicio, fim = m.lt["cenas"]["chamada"]
+    s.frame_set(m.quadro(fim) - 1)
+    blocos = [o for o in bpy.data.objects if o.name.startswith("bloco") and abs(o.matrix_world.translation.x - 180) < 3]
+    assert len(blocos) == 6
+    for q in range(m.quadro(inicio), m.quadro(fim)):
+        s.frame_set(q)
+        pos = [b.matrix_world.translation.copy() for b in blocos]
+        for i, a in enumerate(pos):
+            for b in pos[i + 1:]:
+                na_tela = abs(a.x - 180) < 3 or abs(b.x - 180) < 3
+                assert not (na_tela and abs(a.z - b.z) < 0.1 and abs(a.x - b.x) < 1.05), f"quadro {q}"
