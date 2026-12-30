@@ -44,3 +44,20 @@ def test_torre_termina_com_os_blocos_do_placar():
     x = 60
     na_torre = [o for o in bpy.data.objects if o.name.startswith("bloco") and abs(o.matrix_world.translation.x - x + 0.55) < 0.01 and o.matrix_world.translation.z < 4]
     assert len(na_torre) == m.lt["eventos"][-1]["placar"] == 4
+
+
+def test_blocos_nunca_passam_atras_do_texto():
+    r = carregar(ROTEIRO)
+    r["explicacao"]["passos"][1]["quantidade"] = 6   # torre mais alta permitida
+    m = montar(r)
+    s = bpy.context.scene
+    blocos = [o for o in bpy.data.objects if o.name.startswith("bloco")]
+    for cena, limite in (("explicacao", 0.73), ("chamada", 0.55)):
+        cam = bpy.data.objects[f"camera-{cena}"]
+        inicio, fim = m.lt["cenas"][cena]
+        for q in range(m.quadro(inicio), m.quadro(fim)):
+            s.frame_set(q)
+            for b in blocos:
+                pontos = [world_to_camera_view(s, cam, b.matrix_world @ Vector(c)) for c in b.bound_box]
+                if max(p.x for p in pontos) > 0 and min(p.x for p in pontos) < 1:
+                    assert max(p.y for p in pontos) < limite, f"{cena}, quadro {q}"

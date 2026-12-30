@@ -180,11 +180,12 @@ class Montagem:
         for e in eventos:
             t = e["tempo"]
             z = LADO * (len(torre) + 0.5)
+            # Os blocos entram pelos lados: por cima, passariam atrás das legendas.
             if e["tipo"] == "acerto":
                 b = self.bloco("+1", "laranja", "azul")
-                self.animar(b, "location", [(t - 0.4, (x + TORRE_X, 0, 9), "CONSTANT"),
-                                            (t - 0.36, (x + TORRE_X, 0, z + 4), "BOUNCE"),
-                                            (t + 0.3, (x + TORRE_X, 0, z), "CONSTANT")])
+                self.animar(b, "location", [(t - 0.55, (x - 5, 0, z + 0.4), "BEZIER"),
+                                            (t - 0.15, (x + TORRE_X, 0, z + 0.4), "BOUNCE"),
+                                            (t + 0.2, (x + TORRE_X, 0, z), "CONSTANT")])
                 torre.append(b)
             elif e["tipo"] == "erro":
                 alvo, z = torre.pop(), LADO * (len(torre) + 0.5)
@@ -199,7 +200,7 @@ class Montagem:
                 # Chega perto do topo e vai embora: a torre continua igual.
                 b = self.bloco("0", "ceu", "azul")
                 perto = (x + TORRE_X, 0, z + 0.35)
-                self.animar(b, "location", [(t - 0.45, (x + TORRE_X, 0, 9), "BEZIER"), (t + 0.4, perto, "CONSTANT"),
+                self.animar(b, "location", [(t - 0.45, (x - 5, 0, z + 0.35), "BEZIER"), (t + 0.4, perto, "CONSTANT"),
                                             (t + 1.7, perto, "BEZIER"), (t + 2.5, (x + 6, 0, z + 0.35), "CONSTANT")])
 
         self.placar(x, t0, fim, eventos)
@@ -256,7 +257,7 @@ class Montagem:
             b = self.bloco("+1", "laranja", "azul")
             alvo = (x + dx, 0, LADO * (z + 0.5))
             t = t0 + 0.4 + 0.15 * i
-            self.animar(b, "location", [(t, (*alvo[:2], 9), "BOUNCE"), (t + 0.7, alvo, "CONSTANT")])
+            self.animar(b, "location", [(t, (x + (5 if dx > 0 else -5), 0, alvo[2]), "BEZIER"), (t + 0.5, alvo, "CONSTANT")])
 
     def luz_e_qualidade(self):
         mundo = bpy.data.worlds.new("mundo")
